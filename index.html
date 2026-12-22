@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STORREX 24/7 — Your Everyday Store, Delivered</title>
+    <style>
+        :root {
+            --primary: #00A86B;
+            --primary-dark: #008055;
+            --accent: #FF6B35;
+            --accent-light: #FFF3EE;
+            --bg: #F8FAF9;
+            --white: #FFFFFF;
+            --text: #1A1A2E;
+            --text-light: #555;
+            --border: #E5EAE8;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.10);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.2s ease;
+            --tag-green: #E6F7EE;
+            --tag-red: #FFEBEB;
+            --star: #FFB800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* ── TOP BAR ── */
+        .top-bar {
+            background: var(--primary-dark);
+            color: #fff;
+            font-size: 0.8rem;
+            padding: 6px 0;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+        .top-bar span {
+            font-weight: 600;
+            margin: 0 6px;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            background: var(--white);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        .header-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .logo span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .logo-sub {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            margin-top: -4px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 260px;
+            max-width: 550px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 48px 12px 18px;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            background: var(--bg);
+            transition: var(--transition);
+            outline: none;
+        }
+        .search-box input:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(0, 168, 107, 0.08);
+        }
+        .search-box .search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: var(--text-light);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .btn-icon {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            position: relative;
+            color: var(--text);
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        .btn-icon:hover {
+            background: var(--bg);
+        }
+        .cart-badge {
+            position: absolute;
+            top: 0;
+            right: -2px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-login {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .btn-login:hover {
+            background: var(--primary-dark);
+        }
+        .btn-login.outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-login.outline:hover {
+            background: #E6F7EE;
+        }
+        .user-greeting {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* ── LOCATION BAR ── */
+        .location-bar {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            flex-wrap: wrap;
+        }
+        .location-bar .pin {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        .location-bar .delivery-ok {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.8rem;
+            background: var(--tag-green);
+            padding: 3px 10px;
+            border-radius: 50px;
+        }
+        .location-bar .delivery-no {
+            color: #d00;
+            font-weight: 600;
+            font-size: 0.8rem;
+            background: var(--tag-red);
+            padding: 3px 10px;
+            border-radius: 50px;
+        }
+        .btn-change-loc {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            text-decoration: underline;
+        }
+
+        /* ── CATEGORY NAV ── */
+        .cat-nav {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 8px 24px;
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .cat-nav::-webkit-scrollbar {
+            display: none;
+        }
+        .cat-chip {
+            flex-shrink: 0;
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1.5px solid var(--border);
+            background: var(--white);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .cat-chip:hover,
+        .cat-chip.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* ── HERO BANNER ── */
+        .hero {
+            max-width: 1300px;
+            margin: 16px auto;
+            padding: 0 24px;
+        }
+        .hero-banner {
+            background: linear-gradient(135deg, #E6F7EE 0%, #D4F1E4 40%, #FFF3EE 100%);
+            border-radius: var(--radius);
+            padding: 32px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .hero-text h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+        }
+        .hero-text h2 span {
+            color: var(--primary);
+        }
+        .hero-text p {
+            color: var(--text-light);
+            margin-top: 6px;
+            font-size: 1rem;
+        }
+        .hero-offer {
+            background: var(--accent);
+            color: #fff;
+            padding: 16px 28px;
+            border-radius: var(--radius);
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+        }
+        .hero-offer .big {
+            font-size: 2rem;
+            display: block;
+        }
+
+        /* ── MAIN LAYOUT ── */
+        .main-layout {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        /* ── SECTION HEADING ── */
+        .section-head {
+            max-width: 1300px;
+            margin: 28px auto 14px;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .section-head h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .section-head a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        /* ── PRODUCT CARD ── */
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 14px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1.5px solid transparent;
+        }
+        .product-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: #FAFBFA;
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            padding: 8px;
+        }
+        .product-brand {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        .product-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 3px 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.3;
+        }
+        .product-weight {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        .product-price-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0;
+            flex-wrap: wrap;
+        }
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .product-mrp {
+            font-size: 0.85rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        .product-discount {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--tag-green);
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+        .btn-add {
+            margin-top: auto;
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-add:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-add.in-cart {
+            background: var(--primary);
+            color: #fff;
+        }
+        .qty-control {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: auto;
+        }
+        .qty-control button {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .qty-control button:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .qty-control span {
+            font-weight: 700;
+            font-size: 0.95rem;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* ── OFFER TAG ── */
+        .offer-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            z-index: 2;
+        }
+
+        /* ── MODALS ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .modal {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 28px;
+            width: 90%;
+            max-width: 440px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.25s ease;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal h3 {
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+        }
+        .modal .close {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 168, 107, 0.06);
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-submit:hover {
+            background: var(--primary-dark);
+        }
+        .btn-submit.accent {
+            background: var(--accent);
+        }
+        .btn-submit.accent:hover {
+            background: #e55a2a;
+        }
+        .modal-footer-text {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        .modal-footer-text a {
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* ── ADDRESS CARD ── */
+        .address-card {
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        .address-card.selected {
+            border-color: var(--primary);
+            background: #F5FDF9;
+        }
+        .address-card .addr-type {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary);
+            background: var(--tag-green);
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 50px;
+            margin-bottom: 4px;
+        }
+        .address-card .addr-text {
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+        .address-card .addr-actions {
+            margin-top: 6px;
+            display: flex;
+            gap: 10px;
+            font-size: 0.8rem;
+        }
+        .address-card .addr-actions button {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* ── CART SIDEBAR ── */
+        .cart-sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 400px;
+            max-width: 95vw;
+            background: #fff;
+            z-index: 300;
+            box-shadow: -4px 0 30px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            animation: slideRight 0.25s ease;
+        }
+        @keyframes slideRight {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header h3 {
+            font-size: 1.2rem;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 6px;
+            background: #f5f5f5;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-item-info .name {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .cart-item-info .price {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .cart-footer .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+        .cart-footer .delivery-msg {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+        .cart-footer .free-tag {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1rem;
+        }
+        .empty-cart .icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1A1A2E;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 999;
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2.5s forwards;
+        }
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: #1A1A2E;
+            color: #ccc;
+            padding: 40px 24px 20px;
+            margin-top: 40px;
+        }
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .footer-grid h4 {
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+        .footer-grid ul {
+            list-style: none;
+            font-size: 0.85rem;
+            line-height: 2;
+        }
+        .footer-grid ul li {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .footer-grid ul li:hover {
+            color: var(--primary);
+        }
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 20px auto 0;
+            padding-top: 16px;
+            border-top: 1px solid #333;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .header-inner {
+                gap: 10px;
+                padding: 0 12px;
+            }
+            .logo {
+                font-size: 1.4rem;
+            }
+            .search-box {
+                order: 3;
+                min-width: 100%;
+                flex: 100%;
+            }
+            .hero-banner {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text h2 {
+                font-size: 1.3rem;
+            }
+            .main-layout {
+                grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+                gap: 10px;
+                padding: 0 10px 30px;
+            }
+            .product-card {
+                padding: 10px;
+            }
+            .product-name {
+                font-size: 0.8rem;
+            }
+            .product-price {
+                font-size: 1rem;
+            }
+            .cart-sidebar {
+                width: 100%;
+                max-width: 100%;
+            }
+            .cat-nav {
+                padding: 8px 12px;
+            }
+            .cat-chip {
+                padding: 6px 14px;
+                font-size: 0.78rem;
+            }
+            .section-head {
+                padding: 0 12px;
+            }
+        }
+
+
+        /* ── IMPROVED STORE LAYOUT ── */
+        .main-layout {
+            max-width: 1400px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            padding-bottom: 55px;
+        }
+        .header-inner, .location-bar, .cat-nav, .hero, .section-head,
+        .footer-grid, .footer-bottom { max-width: 1400px; }
+        .product-card { min-height: 390px; padding: 16px; }
+        .product-img { min-height: 170px; display:flex; align-items:center; justify-content:center; }
+        .service-strip {
+            max-width: 1352px; margin: 22px auto 8px; padding: 0 24px;
+            display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+        }
+        .service-item {
+            background:#fff; border:1px solid var(--border); border-radius:var(--radius);
+            padding:17px 14px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow);
+        }
+        .service-item .service-icon { font-size:1.8rem; }
+        .service-item strong { display:block; font-size:.9rem; }
+        .service-item small { color:var(--text-light); font-size:.76rem; }
+        .info-section { max-width:1352px; margin:30px auto; padding:0 24px; }
+        .info-section h3 { font-size:1.35rem; margin-bottom:14px; }
+        .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+        .why-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; }
+        .why-card .why-icon { font-size:1.8rem; }
+        .why-card h4 { margin:8px 0 5px; }
+        .why-card p { color:var(--text-light); font-size:.88rem; }
+        .faq-list { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+        .faq-list details { background:#fff; border:1px solid var(--border); border-radius:var(--radius-sm); padding:15px 17px; }
+        .faq-list summary { cursor:pointer; font-weight:650; }
+        .faq-list p { color:var(--text-light); margin-top:9px; font-size:.88rem; }
+        .empty-state { grid-column:1/-1; text-align:center; padding:55px 20px; background:#fff; border-radius:var(--radius); color:var(--text-light); }
+        .cart-line-controls { display:flex; align-items:center; gap:8px; margin-top:5px; }
+        .cart-line-controls button { width:25px; height:25px; border:1px solid var(--primary); color:var(--primary); background:#fff; border-radius:50%; cursor:pointer; font-weight:700; }
+        .cart-line-controls span { font-weight:700; min-width:16px; text-align:center; }
+        .modal .muted { color:var(--text-light); font-size:.88rem; }
+        .order-row { border:1px solid var(--border); border-radius:8px; padding:12px; margin:10px 0; }
+        .order-row strong { color:var(--primary-dark); }
+        button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid rgba(0,168,107,.3); outline-offset:2px; }
+        @media (max-width: 900px) {
+            .service-strip { grid-template-columns:repeat(2,1fr); padding:0 14px; }
+            .main-layout { grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
+        }
+        @media (max-width: 600px) {
+            .main-layout { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:0 10px 35px; }
+            .product-card { min-height:350px; padding:9px; }
+            .product-img { min-height:125px; }
+            .service-strip { gap:8px; }
+            .service-item { padding:12px 9px; gap:7px; }
+            .service-item .service-icon { font-size:1.4rem; }
+            .service-item strong { font-size:.78rem; }
+            .service-item small { font-size:.68rem; }
+            .why-grid, .faq-list { grid-template-columns:1fr; }
+            .info-section { padding:0 12px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ── TOP BAR ── -->
+    <div class="top-bar">
+        🚀 <span>FREE DELIVERY</span> on orders above ₹300 within 10 km &nbsp;|&nbsp;
+        ⚡ <span>STORREX 24/7</span> — Always Open, Always Near
+    </div>
+
+    <!-- ── HEADER ── -->
+    <header class="header">
+        <div class="header-inner">
+            <div>
+                <div class="logo">STORREX <span>24/7</span></div>
+                <div class="logo-sub">Your Everyday Store</div>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for groceries, snacks, beverages & more...">
+                <button class="search-icon" onclick="searchProducts()">🔍</button>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" onclick="toggleCart()" title="Cart">
+                    🛒<span class="cart-badge" id="cartBadge" style="display:none">0</span>
+                </button>
+                <button class="btn-login" id="btnLogin" onclick="openLoginModal()">Sign In</button>
+                <span class="user-greeting" id="userGreeting" style="display:none" onclick="openProfile()"></span>
+                <button class="btn-login outline" id="btnLogout" style="display:none" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── LOCATION BAR ── -->
+    <div class="location-bar">
+        <span class="pin">📍</span>
+        <strong id="displayAddress">Set your delivery address</strong>
+        <span id="deliveryStatus"></span>
+        <button class="btn-change-loc" onclick="openAddressModal()">Change</button>
+    </div>
+
+    <!-- ── CATEGORY NAV ── -->
+    <nav class="cat-nav" id="catNav">
+        <button class="cat-chip active" data-cat="all">All</button>
+        <button class="cat-chip" data-cat="staples">Staples</button>
+        <button class="cat-chip" data-cat="snacks">Snacks &amp; Beverages</button>
+        <button class="cat-chip" data-cat="dairy">Dairy &amp; Bread</button>
+        <button class="cat-chip" data-cat="personal">Personal Care</button>
+        <button class="cat-chip" data-cat="cleaning">Home &amp; Cleaning</button>
+        <button class="cat-chip" data-cat="frozen">Frozen &amp; Instant</button>
+        <button class="cat-chip" data-cat="baby">Baby Care</button>
+    </nav>
+
+    <!-- ── HERO BANNER ── -->
+    <section class="hero">
+        <div class="hero-banner">
+            <div class="hero-text">
+                <h2>Up to <span>20% OFF</span> on your daily essentials</h2>
+                <p>Fresh groceries, snacks, household items — delivered to your doorstep in minutes!</p>
+            </div>
+            <div class="hero-offer">
+                FIRST ORDER?<br>
+                <span class="big">₹100 OFF</span>
+                Use Code: <strong>STORREX100</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-strip" aria-label="Store benefits">
+        <div class="service-item"><span class="service-icon">🚚</span><div><strong>Quick Delivery</strong><small>At your doorstep</small></div></div>
+        <div class="service-item"><span class="service-icon">🥬</span><div><strong>Everyday Essentials</strong><small>45+ products to start</small></div></div>
+        <div class="service-item"><span class="service-icon">💳</span><div><strong>Easy Shopping</strong><small>Simple cart and checkout</small></div></div>
+        <div class="service-item"><span class="service-icon">🕒</span><div><strong>Open 24/7</strong><small>Shop whenever you need</small></div></div>
+    </section>
+
+    <!-- ── PRODUCTS SECTION ── -->
+    <div class="section-head"><h3>🛍️ All Products</h3><a href="#productGrid">View All →</a></div>
+    <main class="main-layout" id="productGrid"></main>
+
+    <section class="info-section" id="whyStorrex">
+        <h3>Why shop with STORREX 24/7?</h3>
+        <div class="why-grid">
+            <article class="why-card"><span class="why-icon">🛍️</span><h4>Daily needs in one place</h4><p>Browse groceries, snacks, dairy, personal care and household essentials from one simple store.</p></article>
+            <article class="why-card"><span class="why-icon">🏷️</span><h4>Clear prices and offers</h4><p>See product prices, MRP and discounts before adding items to your cart.</p></article>
+            <article class="why-card"><span class="why-icon">📍</span><h4>Delivery area check</h4><p>Save your address and check whether it falls within the store's 10 km delivery area.</p></article>
+        </div>
+    </section>
+
+    <section class="info-section" id="faqs">
+        <h3>Frequently asked questions</h3>
+        <div class="faq-list">
+            <details><summary>How can I place an order?</summary><p>Add products to your cart, sign in, save a delivery address within 10 km and select Place Order.</p></details>
+            <details><summary>When is delivery free?</summary><p>Delivery is free on orders of ₹300 or more. A delivery fee applies to smaller orders.</p></details>
+            <details><summary>Can I save more than one address?</summary><p>Yes. Open Change in the location bar to save and select multiple addresses.</p></details>
+            <details><summary>Is this a live online store?</summary><p>This page is a front-end demo. Orders and account details are saved only in this browser; no real payment or delivery service is connected.</p></details>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>STORREX 24/7</h4>
+                <ul>
+                    <li>About Us</li>
+                    <li>Careers</li>
+                    <li>Press</li>
+                    <li>Blog</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Help &amp; Support</h4>
+                <ul>
+                    <li>Contact Us</li>
+                    <li>FAQs</li>
+                    <li>Returns &amp; Refunds</li>
+                    <li>Shipping Policy</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Categories</h4>
+                <ul>
+                    <li>Groceries</li>
+                    <li>Snacks</li>
+                    <li>Beverages</li>
+                    <li>Personal Care</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li>📧 support@storrex247.com</li>
+                    <li>📞 +91 98765 43210</li>
+                    <li>📍 Serving within 10 km</li>
+                    <li>⏰ Open 24/7, 365 days</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 STORREX 24/7. All rights reserved. | Made with ❤️ in India
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MODALS -->
+    <!-- ═══════════════════════════════════════════ -->
+
+    <!-- LOGIN / SIGNUP MODAL -->
+    <div id="loginModal" class="modal-overlay" style="display:none">
+        <div class="modal">
+            <button class="close" onclick="closeModal('loginModal')">&times;</button>
+            <h3 id="loginModalTitle">Sign In to STORREX 24/7</h3>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group"></div>
+                    <label>Full Name</label>
+                    <input type="text" id="loginName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Min. 6 characters" minlength="6" required>
+                </div>
+                <button type="submit" class="btn-submit">Sign In / Sign Up</button>
+            </form>
+            <p class="modal-footer-text">By continuing, you agree to our Terms &amp; Privacy Policy.</p>
+        </div>
+    </div>
+
+    <!-- ADDRESS MODAL -->
+    <div id="addressModal" class="modal-overlay" style="display:none">
+        <div class="modal">
+            <button class="close" onclick="closeModal('addressModal')">&times;</button>
+            <h3>📍 Manage Addresses</h3>
+            <div id="savedAddresses"></div>
+            <form id="addressForm" onsubmit="saveAddress(event)" style="margin-top:16px; border-top:1px solid var(--border); padding-top:16px;">
+                <div class="form-group">
+                    <label>Address Type</label>
+                    <select id="addrType" required>
+                        <option value="Home">🏠 Home</option>
+                        <option value="Work">💼 Work</option>
+                        <option value="Other">📍 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Flat / House No. &amp; Building</label>
+                    <input type="text" id="addrLine1" placeholder="e.g. 4B, Sunshine Apartments" required>
+                </div>
+                <div class="form-group">
+                    <label>Street / Area / Colony</label>
+                    <input type="text" id="addrLine2" placeholder="e.g. Lajpat Nagar" required>
+                </div>
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" id="addrCity" placeholder="e.g. Delhi" required>
+                </div>
+                <div class="form-group">
+                    <label>Pincode</label>
+                    <input type="text" id="addrPincode" placeholder="e.g. 110024" pattern="[0-9]{6}" required>
+                </div>
+                <div class="form-group">
+                    <label>Distance from Store (km)</label>
+                    <input type="number" id="addrDistance" placeholder="e.g. 3.5" step="0.1" min="0" max="50" required>
+                    <small style="color:var(--text-light)">Delivery available within 10 km only</small>
+                </div>
+                <button type="submit" class="btn-submit">💾 Save Address</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div id="cartSidebar" class="cart-sidebar" style="display:none">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="close" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+            <div class="empty-cart">
+                <span class="icon">🛒</span>
+                Your cart is empty
+                <br><small>Add items to get started!</small>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none">
+            <div class="total-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+            <div class="total-row"><span>Delivery</span><span id="cartDeliveryFee">₹0</span></div>
+            <div class="delivery-msg" id="cartDeliveryMsg"></div>
+            <div class="total-row" style="font-size:1.2rem; margin-top:6px;">
+                <span>Total</span><span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn-submit accent" style="margin-top:12px;" onclick="placeOrder()">✅ Place Order</button>
+        </div>
+    </div>
+
+    <div id="infoModal" class="modal-overlay" style="display:none" onclick="if(event.target===this) closeModal('infoModal')">
+        <div class="modal"><button class="close" onclick="closeModal('infoModal')">&times;</button><div id="infoModalContent"></div></div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toastContainer" aria-live="polite"></div>
+
+    <script>
+        // ═══════════════════════════════════════════
+        // DATA: Products (Indian brands, realistic prices)
+        // ═══════════════════════════════════════════
+        const products = [
+            // Staples
+            { id: 1, name: 'Fortune Sunflower Oil', brand: 'Fortune', cat: 'staples', weight: '1 L', price: 148,
+                mrp: 175, discount: 15, img: '🧴' },
+            { id: 2, name: 'Tata Sampann Toor Dal', brand: 'Tata Sampann', cat: 'staples', weight: '1 kg', price: 178,
+                mrp: 210, discount: 15, img: '🫘' },
+            { id: 3, name: 'India Gate Basmati Rice', brand: 'India Gate', cat: 'staples', weight: '1 kg', price: 115,
+                mrp: 140, discount: 18, img: '🍚' },
+            { id: 4, name: 'Aashirvaad Atta', brand: 'Aashirvaad', cat: 'staples', weight: '5 kg', price: 245, mrp: 290,
+                discount: 16, img: '🌾' },
+            { id: 5, name: 'Tata Salt', brand: 'Tata', cat: 'staples', weight: '1 kg', price: 22, mrp: 27, discount: 19,
+                img: '🧂' },
+            { id: 6, name: 'MDH Garam Masala', brand: 'MDH', cat: 'staples', weight: '100 g', price: 82, mrp: 98,
+                discount: 16, img: '🌶️' },
+            { id: 7, name: 'Everest Turmeric Powder', brand: 'Everest', cat: 'staples', weight: '200 g', price: 58,
+                mrp: 70, discount: 17, img: '🟡' },
+            { id: 8, name: 'Fortune Kachi Ghani Mustard Oil', brand: 'Fortune', cat: 'staples', weight: '1 L', price: 165,
+                mrp: 195, discount: 15, img: '🧴' },
+
+            // Snacks & Beverages
+            { id: 9, name: 'Lays Classic Salted Chips', brand: 'Lay\'s', cat: 'snacks', weight: '52 g', price: 20,
+                mrp: 25, discount: 20, img: '🥔' },
+            { id: 10, name: 'Kurkure Masala Munch', brand: 'Kurkure', cat: 'snacks', weight: '75 g', price: 20, mrp: 25,
+                discount: 20, img: '🌽' },
+            { id: 11, name: 'Haldiram\'s Aloo Bhujia', brand: 'Haldiram\'s', cat: 'snacks', weight: '400 g', price: 92,
+                mrp: 110, discount: 16, img: '🥨' },
+            { id: 12, name: 'Coca-Cola Soft Drink', brand: 'Coca-Cola', cat: 'snacks', weight: '750 ml', price: 38,
+                mrp: 45, discount: 16, img: '🥤' },
+            { id: 13, name: 'Thums Up', brand: 'Thums Up', cat: 'snacks', weight: '750 ml', price: 38, mrp: 45,
+                discount: 16, img: '🥤' },
+            { id: 14, name: 'Tata Tea Gold', brand: 'Tata Tea', cat: 'snacks', weight: '250 g', price: 145, mrp: 175,
+                discount: 17, img: '🍵' },
+            { id: 15, name: 'Nescafe Classic Coffee', brand: 'Nescafe', cat: 'snacks', weight: '100 g', price: 265,
+                mrp: 315, discount: 16, img: '☕' },
+            { id: 16, name: 'Britannia Good Day Butter Cookies', brand: 'Britannia', cat: 'snacks', weight: '200 g',
+                price: 35, mrp: 42, discount: 17, img: '🍪' },
+            { id: 17, name: 'Parle-G Biscuits', brand: 'Parle', cat: 'snacks', weight: '250 g (pack of 5)', price: 25,
+                mrp: 30, discount: 17, img: '🍘' },
+            { id: 18, name: 'MTR Ready-to-Eat Poha', brand: 'MTR', cat: 'snacks', weight: '300 g', price: 55, mrp: 65,
+                discount: 15, img: '🍛' },
+
+            // Dairy & Bread
+            { id: 19, name: 'Amul Butter', brand: 'Amul', cat: 'dairy', weight: '500 g', price: 260, mrp: 310,
+            discount: 16, img: '🧈' },
+            { id: 20, name: 'Amul Cheese Slices', brand: 'Amul', cat: 'dairy', weight: '200 g', price: 135, mrp: 160,
+                discount: 16, img: '🧀' },
+            { id: 21, name: 'Mother Dairy Full Cream Milk', brand: 'Mother Dairy', cat: 'dairy', weight: '1 L', price: 58,
+                mrp: 68, discount: 15, img: '🥛' },
+            { id: 22, name: 'Amul Dahi (Curd)', brand: 'Amul', cat: 'dairy', weight: '400 g', price: 32, mrp: 38,
+                discount: 16, img: '🍶' },
+            { id: 23, name: 'Britannia Brown Bread', brand: 'Britannia', cat: 'dairy', weight: '400 g', price: 42,
+                mrp: 50, discount: 16, img: '🍞' },
+            { id: 24, name: 'English Oven Sandwich Bread', brand: 'English Oven', cat: 'dairy', weight: '400 g', price: 48,
+                mrp: 58, discount: 17, img: '🥪' },
+            { id: 25, name: 'Epigamia Greek Yogurt', brand: 'Epigamia', cat: 'dairy', weight: '90 g', price: 42, mrp: 50,
+                discount: 16, img: '🍯' },
+
+            // Personal Care
+            { id: 26, name: 'Dove Intense Repair Shampoo', brand: 'Dove', cat: 'personal', weight: '180 ml', price: 159,
+                mrp: 190, discount: 16, img: '🧴' },
+            { id: 27, name: 'Patanjali Dant Kanti Toothpaste', brand: 'Patanjali', cat: 'personal', weight: '200 g',
+                price: 72, mrp: 85, discount: 15, img: '🪥' },
+            { id: 28, name: 'Nivea Body Lotion', brand: 'Nivea', cat: 'personal', weight: '400 ml', price: 299, mrp: 360,
+                discount: 17, img: '🧴' },
+            { id: 29, name: 'Park Avenue Deodorant', brand: 'Park Avenue', cat: 'personal', weight: '150 ml', price: 175,
+                mrp: 210, discount: 17, img: '💨' },
+            { id: 30, name: 'Pears Pure & Gentle Soap', brand: 'Pears', cat: 'personal', weight: '125 g (pack of 3)',
+                price: 115, mrp: 138, discount: 17, img: '🧼' },
+            { id: 31, name: 'Gillette Fusion Razor', brand: 'Gillette', cat: 'personal', weight: '1 unit', price: 299,
+                mrp: 360, discount: 17, img: '🪒' },
+
+            // Home & Cleaning
+            { id: 32, name: 'Harpic Bathroom Cleaner', brand: 'Harpic', cat: 'cleaning', weight: '500 ml', price: 95,
+                mrp: 115, discount: 17, img: '🧹' },
+            { id: 33, name: 'Vim Dishwash Liquid', brand: 'Vim', cat: 'cleaning', weight: '500 ml', price: 89, mrp: 105,
+                discount: 15, img: '🍽️' },
+            { id: 34, name: 'Surf Excel Matic Detergent', brand: 'Surf Excel', cat: 'cleaning', weight: '1 kg', price: 210,
+                mrp: 250, discount: 16, img: '👕' },
+            { id: 35, name: 'Colin Glass Cleaner', brand: 'Colin', cat: 'cleaning', weight: '500 ml', price: 82, mrp: 98,
+                discount: 16, img: '🪟' },
+            { id: 36, name: 'Odonil Air Freshener', brand: 'Odonil', cat: 'cleaning', weight: '220 g', price: 78, mrp: 92,
+                discount: 15, img: '🌸' },
+
+            // Frozen & Instant
+            { id: 37, name: 'McCain French Fries', brand: 'McCain', cat: 'frozen', weight: '500 g', price: 120, mrp: 145,
+                discount: 17, img: '🍟' },
+            { id: 38, name: 'ITC Yippee Noodles', brand: 'Yippee', cat: 'frozen', weight: '240 g (pack of 4)', price: 58,
+                mrp: 70, discount: 17, img: '🍜' },
+            { id: 39, name: 'Maggi 2-Minute Noodles', brand: 'Maggi', cat: 'frozen', weight: '280 g (pack of 4)', price: 55,
+                mrp: 66, discount: 17, img: '🍝' },
+            { id: 40, name: 'Amul Ice Cream Vanilla', brand: 'Amul', cat: 'frozen', weight: '1 L', price: 210, mrp: 250,
+                discount: 16, img: '🍦' },
+            { id: 41, name: 'Mother Dairy Frozen Peas', brand: 'Mother Dairy', cat: 'frozen', weight: '500 g', price: 68,
+                mrp: 80, discount: 15, img: '🟢' },
+
+            // Baby Care
+            { id: 42, name: 'Pampers Baby Diapers', brand: 'Pampers', cat: 'baby', weight: 'Pack of 48 (M)', price: 499,
+                mrp: 599, discount: 17, img: '👶' },
+            { id: 43, name: 'Johnson\'s Baby Shampoo', brand: 'Johnson\'s', cat: 'baby', weight: '200 ml', price: 175,
+                mrp: 210, discount: 17, img: '🧴' },
+            { id: 44, name: 'Himalaya Baby Lotion', brand: 'Himalaya', cat: 'baby', weight: '200 ml', price: 135, mrp: 160,
+                discount: 16, img: '🧴' },
+            { id: 45, name: 'Cerelac Wheat Apple', brand: 'Nestlé Cerelac', cat: 'baby', weight: '300 g', price: 265,
+                mrp: 315, discount: 16, img: '🥣' },
+        ];
+
+        // ═══════════════════════════════════════════
+        // STATE
+        // ═══════════════════════════════════════════
+        let cart = {}; // { productId: quantity }
+        let currentUser = null; // { name, email }
+        let savedAddresses = []; // [{ type, line1, line2, city, pincode, distance }]
+        let selectedAddressIndex = -1;
+        let activeCategory = 'all';
+
+        // Load from localStorage
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('storrex_state');
+                if (!saved) return;
+                const state = JSON.parse(saved);
+                if (!state || typeof state !== 'object') return;
+                cart = state.cart && typeof state.cart === 'object' ? state.cart : {};
+                currentUser = state.currentUser && typeof state.currentUser === 'object' ? state.currentUser : null;
+                savedAddresses = Array.isArray(state.savedAddresses) ? state.savedAddresses : [];
+                selectedAddressIndex = Number.isInteger(state.selectedAddressIndex) ? state.selectedAddressIndex : -1;
+                if (selectedAddressIndex < 0 || selectedAddressIndex >= savedAddresses.length) selectedAddressIndex = -1;
+                // Discard stale or invalid cart entries from older browser data.
+                Object.keys(cart).forEach(id => {
+                    const productExists = products.some(product => product.id === Number(id));
+                    const quantity = Number(cart[id]);
+                    if (!productExists || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) delete cart[id];
+                    else cart[id] = quantity;
+                });
+            } catch (error) {
+                console.warn('Saved STORREX data could not be loaded. Starting with an empty store state.', error);
+                cart = {};
+                currentUser = null;
+                savedAddresses = [];
+                selectedAddressIndex = -1;
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('storrex_state', JSON.stringify({ cart, currentUser, savedAddresses, selectedAddressIndex }));
+            } catch (error) {
+                console.warn('STORREX state could not be saved in this browser.', error);
+                showToast('Browser storage is unavailable. Your changes may not persist.');
+            }
+        }
+
+        loadState();
+
+        // ═══════════════════════════════════════════
+        // RENDER PRODUCTS
+        // ═══════════════════════════════════════════
+        function renderProducts(filter = 'all', searchTerm = '') {
+            const grid = document.getElementById('productGrid');
+            let filtered = products;
+
+            if (filter !== 'all') {
+                filtered = filtered.filter(p => p.cat === filter);
+            }
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(p =>
+                    p.name.toLowerCase().includes(term) ||
+                    p.brand.toLowerCase().includes(term) ||
+                    p.cat.toLowerCase().includes(term)
+                );
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML =
+                    '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#999;">😔 No products found. Try a different search!</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const qty = cart[p.id] || 0;
+                const inCart = qty > 0;
+                return `
+                <div class="product-card" data-id="${p.id}">
+                    ${p.discount >= 18 ? `<span class="offer-tag">🔥 ${p.discount}% OFF</span>` : ''}
+                    <div class="product-img" style="font-size:3rem;text-align:center;line-height:1.5;">${p.img}</div>
+                    <div class="product-brand">${p.brand}</div>
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-weight">${p.weight}</div>
+                    <div class="product-price-row">
+                        <span class="product-price">₹${p.price}</span>
+                        <span class="product-mrp">₹${p.mrp}</span>
+                        <span class="product-discount">${p.discount}% OFF</span>
+                    </div>
+                    ${inCart ? `
+                    <div class="qty-control">
+                        <button onclick="updateCart(${p.id}, ${qty - 1})">−</button>
+                        <span>${qty}</span>
+                        <button onclick="updateCart(${p.id}, ${qty + 1})">+</button>
+                    </div>` : `
+                    <button class="btn-add" onclick="updateCart(${p.id}, 1)">Add to Cart</button>`}
+                </div>`;
+            }).join('');
+        }
+
+        // ═══════════════════════════════════════════
+        // CART LOGIC
+        // ═══════════════════════════════════════════
+        function updateCart(productId, qty) {
+            if (!currentUser) {
+                openLoginModal();
+                showToast('Please sign in to add items 🛒');
+                return;
+            }
+            if (qty <= 0) {
+                delete cart[productId];
+            } else {
+                cart[productId] = qty;
+            }
+            saveState();
+            renderProducts(activeCategory, document.getElementById('searchInput').value);
+            updateCartUI();
+        }
+
+        function getCartItems() {
+            return Object.entries(cart).map(([id, qty]) => {
+                const product = products.find(p => p.id === parseInt(id));
+                return { ...product, qty };
+            }).filter(Boolean);
+        }
+
+        function getCartSubtotal() {
+            return getCartItems().reduce((sum, item) => sum + item.price * item.qty, 0);
+        }
+
+              function getDeliveryFee() {
+            const subtotal = getCartSubtotal();
+            return subtotal === 0 || subtotal >= 300 ? 0 : 25;
+        }
+
+        function updateCartUI() {
+            const items = getCartItems();
+            const count = items.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cartBadge');
+            badge.textContent = count;
+            badge.style.display = count ? 'flex' : 'none';
+
+            const list = document.getElementById('cartItemsList');
+            const footer = document.getElementById('cartFooter');
+            if (!items.length) {
+                list.innerHTML = '<div class="empty-cart"><span class="icon">🛒</span>Your cart is empty<br><small>Add items to get started!</small></div>';
+                footer.style.display = 'none';
+                return;
+            }
+
+            list.innerHTML = items.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-img" style="display:grid;place-items:center;font-size:2rem">${item.img}</div>
+                    <div class="cart-item-info">
+                        <div class="name">${escapeHTML(item.name)}</div>
+                        <div class="price">₹${item.price * item.qty}</div>
+                        <div class="cart-line-controls">
+                            <button aria-label="Decrease ${escapeHTML(item.name)} quantity" onclick="updateCart(${item.id}, ${item.qty - 1})">−</button>
+                            <span>${item.qty}</span>
+                            <button aria-label="Increase ${escapeHTML(item.name)} quantity" onclick="updateCart(${item.id}, ${item.qty + 1})">+</button>
+                        </div>
+                    </div>
+                </div>`).join('');
+
+            const subtotal = getCartSubtotal();
+            const fee = getDeliveryFee();
+            document.getElementById('cartSubtotal').textContent = formatRupees(subtotal);
+            document.getElementById('cartDeliveryFee').textContent = fee ? formatRupees(fee) : 'FREE';
+            document.getElementById('cartTotal').textContent = formatRupees(subtotal + fee);
+            document.getElementById('cartDeliveryMsg').innerHTML = subtotal >= 300
+                ? '<span class="free-tag">🎉 You unlocked free delivery!</span>'
+                : `Add ${formatRupees(300 - subtotal)} more for free delivery.`;
+            footer.style.display = 'block';
+        }
+
+        function formatRupees(amount) {
+            return '₹' + Number(amount || 0).toLocaleString('en-IN');
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[char]);
+        }
+
+        function updateCart(productId, qty) {
+            const product = products.find(item => item.id === Number(productId));
+            if (!product) return;
+            const safeQty = Math.max(0, Math.min(99, Math.floor(Number(qty) || 0)));
+            if (safeQty === 0) delete cart[productId];
+            else cart[productId] = safeQty;
+            saveState();
+            renderProducts(activeCategory, document.getElementById('searchInput').value);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            sidebar.style.display = sidebar.style.display === 'none' ? 'flex' : 'none';
+            updateCartUI();
+        }
+
+        function searchProducts() {
+            const term = document.getElementById('searchInput').value.trim();
+            renderProducts(activeCategory, term);
+            const categoryNames = { all: 'All Products', staples: 'Staples', snacks: 'Snacks & Beverages', dairy: 'Dairy & Bread', personal: 'Personal Care', cleaning: 'Home & Cleaning', frozen: 'Frozen & Instant', baby: 'Baby Care' };
+            document.querySelector('.section-head h3').textContent = term ? `Search results for “${term}”` : `🛍️ ${categoryNames[activeCategory] || 'All Products'}`;
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            container.innerHTML = '';
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            container.appendChild(toast);
+            window.setTimeout(() => toast.remove(), 2900);
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.style.display = 'none';
+        }
+
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+            document.getElementById('loginName').focus();
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const name = document.getElementById('loginName').value.trim();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+            if (!name || !email || password.length < 6) {
+                showToast('Please enter valid sign-in details.');
+                return;
+            }
+            // Demo-only sign in: never store the password in localStorage.
+            currentUser = { name, email };
+            saveState();
+            updateAccountUI();
+            closeModal('loginModal');
+            document.getElementById('loginForm').reset();
+            renderProducts(activeCategory, document.getElementById('searchInput').value);
+            showToast(`Welcome to STORREX, ${name.split(' ')[0]}!`);
+        }
+
+        function updateAccountUI() {
+            const loggedIn = Boolean(currentUser && currentUser.name && currentUser.email);
+            document.getElementById('btnLogin').style.display = loggedIn ? 'none' : 'inline-block';
+            document.getElementById('userGreeting').style.display = loggedIn ? 'inline-block' : 'none';
+            document.getElementById('btnLogout').style.display = loggedIn ? 'inline-block' : 'none';
+            document.getElementById('userGreeting').textContent = loggedIn ? `Hi, ${currentUser.name.split(' ')[0]} ▾` : '';
+        }
+
+        function logout() {
+            currentUser = null;
+            saveState();
+            updateAccountUI();
+            showToast('You have been signed out.');
+        }
+
+        function openProfile() {
+            const orders = loadOrders().filter(order => order.email === currentUser?.email);
+            const content = document.getElementById('infoModalContent');
+            content.innerHTML = `<h3>My Account</h3><p><strong>${escapeHTML(currentUser?.name || '')}</strong></p><p class="muted">${escapeHTML(currentUser?.email || '')}</p><h4 style="margin-top:18px">Recent orders</h4>${orders.length ? orders.slice().reverse().map(order => `<div class="order-row"><strong>${escapeHTML(order.id)}</strong><div class="muted">${escapeHTML(order.date)} · ${order.items.length} item(s)</div><b>${formatRupees(order.total)}</b></div>`).join('') : '<p class="muted">You have not placed any orders yet.</p>'}`;
+            document.getElementById('infoModal').style.display = 'flex';
+        }
+
+        function loadOrders() {
+            try {
+                const value = JSON.parse(localStorage.getItem('storrex_orders') || '[]');
+                return Array.isArray(value) ? value : [];
+            } catch (error) {
+                console.warn('Could not read saved orders:', error);
+                return [];
+            }
+        }
+
+        function openAddressModal() {
+            renderSavedAddresses();
+            document.getElementById('addressModal').style.display = 'flex';
+        }
+
+        function renderSavedAddresses() {
+            const container = document.getElementById('savedAddresses');
+            if (!savedAddresses.length) {
+                container.innerHTML = '<p class="muted">No saved addresses yet. Add one below.</p>';
+                return;
+            }
+            container.innerHTML = savedAddresses.map((address, index) => `
+                <div class="address-card ${index === selectedAddressIndex ? 'selected' : ''}" onclick="selectAddress(${index})">
+                    <span class="addr-type">${escapeHTML(address.type)}</span>
+                    <div class="addr-text">${escapeHTML(address.line1)}, ${escapeHTML(address.line2)}, ${escapeHTML(address.city)} - ${escapeHTML(address.pincode)}</div>
+                    <div class="addr-text muted">${Number(address.distance).toFixed(1)} km from store</div>
+                    <div class="addr-actions"><button type="button" onclick="event.stopPropagation();selectAddress(${index})">Deliver here</button><button type="button" onclick="event.stopPropagation();deleteAddress(${index})">Remove</button></div>
+                </div>`).join('');
+        }
+
+        function saveAddress(event) {
+            event.preventDefault();
+            const distance = Number(document.getElementById('addrDistance').value);
+            if (!Number.isFinite(distance) || distance < 0 || distance > 50) {
+                showToast('Please enter a valid distance.');
+                return;
+            }
+            const address = {
+                type: document.getElementById('addrType').value,
+                line1: document.getElementById('addrLine1').value.trim(),
+                line2: document.getElementById('addrLine2').value.trim(),
+                city: document.getElementById('addrCity').value.trim(),
+                pincode: document.getElementById('addrPincode').value.trim(),
+                distance
+            };
+            if (Object.values(address).some(value => value === '')) {
+                showToast('Please complete all address fields.');
+                return;
+            }
+            savedAddresses.push(address);
+            selectedAddressIndex = savedAddresses.length - 1;
+            saveState();
+            document.getElementById('addressForm').reset();
+            renderSavedAddresses();
+            updateLocationDisplay();
+            showToast('Address saved successfully!');
+        }
+
+        function selectAddress(index) {
+            if (!savedAddresses[index]) return;
+            selectedAddressIndex = index;
+            saveState();
+            renderSavedAddresses();
+            updateLocationDisplay();
+            showToast('Delivery address selected.');
+        }
+
+        function deleteAddress(index) {
+            if (!savedAddresses[index]) return;
+            savedAddresses.splice(index, 1);
+            if (selectedAddressIndex === index) selectedAddressIndex = savedAddresses.length ? 0 : -1;
+            else if (selectedAddressIndex > index) selectedAddressIndex--;
+            saveState();
+            renderSavedAddresses();
+            updateLocationDisplay();
+            showToast('Address removed.');
+        }
+
+        function updateLocationDisplay() {
+            const address = savedAddresses[selectedAddressIndex];
+            const display = document.getElementById('displayAddress');
+            const status = document.getElementById('deliveryStatus');
+            if (!address) {
+                display.textContent = 'Set your delivery address';
+                status.textContent = '';
+                status.className = '';
+                return;
+            }
+            display.textContent = `${address.line1}, ${address.line2}, ${address.city} - ${address.pincode}`;
+            const available = Number(address.distance) <= 10;
+            status.textContent = available ? 'Delivery available' : 'Outside delivery area';
+            status.className = available ? 'delivery-ok' : 'delivery-no';
+        }
+
+        function placeOrder() {
+            if (!currentUser) {
+                showToast('Please sign in before placing your order.');
+                openLoginModal();
+                return;
+            }
+            const items = getCartItems();
+            if (!items.length) {
+                showToast('Your cart is empty.');
+                return;
+            }
+            const address = savedAddresses[selectedAddressIndex];
+            if (!address) {
+                showToast('Please add a delivery address first.');
+                openAddressModal();
+                return;
+            }
+            if (Number(address.distance) > 10) {
+                showToast('Sorry, this address is outside our 10 km delivery area.');
+                openAddressModal();
+                return;
+            }
+            const subtotal = getCartSubtotal();
+            const fee = getDeliveryFee();
+            const order = {
+                id: 'STX' + Date.now().toString().slice(-8),
+                email: currentUser.email,
+                date: new Date().toLocaleString('en-IN'),
+                items: items.map(item => ({ id: item.id, name: item.name, price: item.price, qty: item.qty })),
+                address: `${address.line1}, ${address.line2}, ${address.city} - ${address.pincode}`,
+                subtotal,
+                deliveryFee: fee,
+                total: subtotal + fee
+            };
+            const orders = loadOrders();
+            orders.push(order);
+            try {
+                localStorage.setItem('storrex_orders', JSON.stringify(orders));
+            } catch (error) {
+                showToast('Could not save order in this browser.');
+                return;
+            }
+            cart = {};
+            saveState();
+            renderProducts(activeCategory, document.getElementById('searchInput').value);
+            updateCartUI();
+            document.getElementById('cartSidebar').style.display = 'none';
+            const content = document.getElementById('infoModalContent');
+            content.innerHTML = `<h3>🎉 Order placed!</h3><p>Your demo order has been saved in this browser.</p><div class="order-row"><strong>${escapeHTML(order.id)}</strong><p class="muted">${escapeHTML(order.date)}</p><b>Total: ${formatRupees(order.total)}</b></div><p class="muted">Delivery address: ${escapeHTML(order.address)}</p><p class="muted">This demo does not process payment or dispatch real products.</p><button class="btn-submit" style="margin-top:16px" onclick="closeModal('infoModal')">Continue shopping</button>`;
+            document.getElementById('infoModal').style.display = 'flex';
+        }
+
+        // Category navigation and live search.
+        document.querySelectorAll('.cat-chip').forEach(button => {
+            button.addEventListener('click', () => {
+                activeCategory = button.dataset.cat || 'all';
+                document.querySelectorAll('.cat-chip').forEach(chip => chip.classList.toggle('active', chip === button));
+                const label = button.textContent.trim();
+                document.querySelector('.section-head h3').textContent = `🛍️ ${label === 'All' ? 'All Products' : label}`;
+                renderProducts(activeCategory, document.getElementById('searchInput').value.trim());
+            });
+        });
+        document.getElementById('searchInput').addEventListener('input', searchProducts);
+        document.getElementById('searchInput').addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.target.value = '';
+                searchProducts();
+                event.target.blur();
+            }
+        });
+        document.querySelector('.section-head a').addEventListener('click', event => {
+            event.preventDefault();
+            activeCategory = 'all';
+            document.querySelectorAll('.cat-chip').forEach(chip => chip.classList.toggle('active', chip.dataset.cat === 'all'));
+            document.getElementById('searchInput').value = '';
+            searchProducts();
+            document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        document.querySelector('.logo').addEventListener('click', () => {
+            activeCategory = 'all';
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.cat-chip').forEach(chip => chip.classList.toggle('active', chip.dataset.cat === 'all'));
+            document.querySelector('.section-head h3').textContent = '🛍️ All Products';
+            renderProducts();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.querySelectorAll('.footer-grid ul li').forEach(item => {
+            item.addEventListener('click', () => {
+                const label = item.textContent.trim();
+                const categoryMap = { 'Groceries': 'staples', 'Snacks': 'snacks', 'Beverages': 'snacks', 'Personal Care': 'personal' };
+                if (categoryMap[label]) {
+                    activeCategory = categoryMap[label];
+                    document.querySelectorAll('.cat-chip').forEach(chip => chip.classList.toggle('active', chip.dataset.cat === activeCategory));
+                    renderProducts(activeCategory);
+                    document.querySelector('.section-head h3').textContent = `🛍️ ${label}`;
+                    document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth' });
+                } else if (label === 'FAQs') {
+                    document.getElementById('faqs').scrollIntoView({ behavior: 'smooth' });
+                } else if (label === 'Contact Us' || label.includes('support@')) {
+                    window.location.href = 'mailto:support@storrex247.com';
+                } else {
+                    showToast(`${label} information will be available soon.`);
+                }
+            });
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                ['loginModal', 'addressModal', 'infoModal'].forEach(closeModal);
+                document.getElementById('cartSidebar').style.display = 'none';
+            }
+        });
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', event => {
+                if (event.target === overlay) overlay.style.display = 'none';
+            });
+        });
+
+        // Restore saved data and render the store on first load.
+        updateAccountUI();
+        updateLocationDisplay();
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
